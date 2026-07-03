@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunrise Public School - Since 1995 | Mumbai</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: #fff;
+        }
+
+        :root {
+            --primary: #1a3c6e;
+            --gold: #c8962e;
+            --light: #f8f6f2;
+            --white: #ffffff;
+            --dark: #111;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: var(--dark);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .logo {
+            color: var(--gold);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        nav .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        nav .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #1a3c6e 0%, #0d2240 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(200,150,46,0.08) 0%, transparent 70%);
+            animation: pulse 6s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 2px;
+        }
+        .hero .gold-line {
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto;
+            position: relative;
+            z-index: 1;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+            color: #ddd;
+        }
+        .hero .since {
+            display: inline-block;
+            background: var(--gold);
+            color: #111;
+            padding: 6px 20px;
+            border-radius: 25px;
+            margin-top: 20px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 50px;
+            font-size: 1.05rem;
+        }
+        .gold-underline {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0 auto 40px;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-text h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .about-text p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .about-image {
+            background: linear-gradient(135deg, #e8e0d5, #d5c9b5);
+            height: 350px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.1rem;
+            border: 2px dashed #bbb;
+        }
+
+        /* PRINCIPAL + HUSBAND CARDS */
+        .leadership-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .leader-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border-left: 4px solid var(--gold);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .leader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        .leader-card .avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #d5c9b5, #c4b590);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+        .leader-card h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .leader-card .role {
+            color: var(--gold);
+            font-weight: 600;
+            margin: 5px 0 10px;
+        }
+        .leader-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* UNIQUE SECTION */
+        .unique-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        .unique-card {
+            background: var(--white);
+            border: 1px solid #e0dcd0;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .unique-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .unique-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .unique-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .unique-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* HIFZ + BOOK SECTION */
+        .hifz-book {
+            background: var(--light);
+        }
+        .hifz-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .hifz-box, .book-box {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .hifz-box h3, .book-box h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        .highlight-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: #111;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .quran-verse {
+            font-style: italic;
+            color: var(--primary);
+            border-left: 3px solid var(--gold);
+            padding-left: 15px;
+            margin: 15px 0;
+        }
+
+        /* AUTHORS & ARTISTS */
+        .creative-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        .creative-card {
+            text-align: center;
+            padding: 25px;
+            border-radius: 12px;
+            background: var(--light);
+            transition: transform 0.3s;
+        }
+        .creative-card:hover {
+            transform: translateY(-5px);
+        }
+        .creative-card .c-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+        .creative-card h4 {
+            color: var(--primary);
+        }
+        .creative-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* AIM */
+        .aim-list {
+            max-width: 700px;
+            margin: 0 auto;
+            list-style: none;
+        }
+        .aim-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e8e5dc;
+            font-size: 1.05rem;
+            color: #444;
+        }
+        .aim-list li::before {
+            content: '✓ ';
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* GALLERY */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .gallery-item {
+            background: linear-gradient(135deg, #e8e0d5, #d5c9b5);
+            height: 200px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9rem;
+            border: 2px dashed #ccc;
+        }
+
+        /* CONTACT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-info p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        .contact-info strong {
+            color: var(--primary);
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        .contact-form button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .contact-form button:hover {
+            background: #0d2240;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: #aaa;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+        }
+        footer .credit {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .about-grid, .leadership-cards, .hifz-content, .contact-grid { grid-template-columns: 1fr; }
+            .unique-grid, .creative-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            nav .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="container">
+        <div class="logo">SUNRISE PUBLIC SCHOOL</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#unique">Why Us</a>
+            <a href="#hifz">Hifz Academy</a>
+            <a href="#creative">Creatives</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>SUNRISE PUBLIC SCHOOL</h1>
+    <div class="gold-line"></div>
+    <p>Nurturing Minds. Building Faith. Shaping Leaders.</p>
+    <div class="since">Established 1995 | Mumbai</div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About Us</h2>
+        <div class="gold-underline"></div>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Our Story — Over 25 Years of Excellence</h3>
+                <p>Sunrise Public School was established in 1995 with a clear mission: to provide quality education that nurtures both academic excellence and strong moral character. Located in the heart of Mumbai, our school has grown from a small institution into one of the most respected names in the community.</p>
+                <p>For over 25 years, we have been dedicated to shaping young minds — preparing them not just for exams, but for life. Our students leave Sunrise as confident, capable, and compassionate individuals ready to make their mark on the world.</p>
+            </div>
+            <div class="about-image">
+                [School Building Photo]
+            </div>
+        </div>
+
+        <!-- PRINCIPAL & HUSBAND -->
+        <div class="leadership-cards">
+            <div class="leader-card">
+                <div class="avatar">👩‍🏫</div>
+                <h4>Mrs. Fatima Khan</h4>
+                <div class="role">Founder & Principal</div>
+                <p>A visionary educator with 30+ years of experience. Under her leadership, Sunrise has become a beacon of quality education. Her dedication and passion continue to inspire generations of students and teachers alike.</p>
+            </div>
+            <div class="leader-card">
+                <div class="avatar">👨‍💼</div>
+                <h4>Mr. Ahmed Khan</h4>
+                <div class="role">Co-Founder & Director</div>
+                <p>The backbone of Sunrise Public School. His tireless efforts in administration and management have built the strong foundation upon which the school stands today. A mentor, guide, and pillar of support for the entire Sunrise family.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT MAKES US UNIQUE -->
+<section id="unique" style="background: var(--light);">
+    <div class="container">
+        <h2 class="section-title">What Makes Sunrise Unique</h2>
+        <div class="gold-underline"></div>
+        <div class="unique-grid">
+            <div class="unique-card">
+                <div class="icon">🕌</div>
+                <h4>Hifz Academy + Islamic Studies</h4>
+                <p>Dedicated Quran memorization program with our own Islamic book for every student.</p>
+            </div>
+            <div class="unique-card">
+                <div class="icon">✍️</div>
+                <h4>Student Authors</h4>
+                <p>We nurture writers. Our students have published books while still in school.</p>
+            </div>
+            <div class="unique-card">
+                <div class="icon">🎨</div>
+                <h4>Artists & Creative Minds</h4>
+                <p>A thriving creative culture where artistic talent is celebrated and developed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HIFZ ACADEMY + HAMARI DEENIYAT -->
+<section id="hifz" class="hifz-book">
+    <div class="container">
+        <h2 class="section-title">Crown Hifz Academy & Islamic Learning</h2>
+        <div class="gold-underline"></div>
+        <div class="hifz-content">
+            <div class="hifz-box">
+                <span class="highlight-badge">Since 2018</span>
+                <h3>🕌 Sunrise Hifz Academy</h3>
+                <p>In 2018, Sunrise took a bold step by establishing a dedicated Hifz Academy — a separate building where students memorize the Holy Quran in a peaceful, focused environment.</p>
+                <p><strong>Our First Hafiz:</strong> In 2020, <strong>Abdullah Khan</strong> became the first Hafiz-e-Quran of Sunrise Hifz Academy — a historic milestone. Since then, Alhamdulillah, many Huffaz have been produced.</p>
+                <div class="quran-verse">
+                    "And We have certainly made the Quran easy for remembrance. So is there any who will remember?" — Surah Al-Qamar (54:17)
+                </div>
+            </div>
+            <div class="book-box">
+                <span class="highlight-badge">School Publication</span>
+                <h3>📚 "Roshni" — Our Islamic Book</h3>
+                <p>Sunrise Public School has authored its own Islamic studies book — <strong>"Roshni"</strong> — designed for EVERY student. It ensures that alongside modern education, every child learns the essentials of their faith.</p>
+                <p><strong>What Students Learn:</strong></p>
+                <p>📖 Selected Surahs from the Holy Quran<br>
+                📜 Authentic Hadiths of Prophet Muhammad ﷺ<br>
+                🕌 Sunnah practices for daily life<br>
+                💚 Islamic values and character building</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AUTHORS & ARTISTS -->
+<section id="creative">
+    <div class="container">
+        <h2 class="section-title">Authors, Artists & Creative Minds</h2>
+        <div class="gold-underline"></div>
+        <p class="section-subtitle">At Sunrise, creativity is not a hobby — it's a way of life.</p>
+        <div class="creative-grid">
+            <div class="creative-card">
+                <div class="c-icon">✍️</div>
+                <h4>Published Authors</h4>
+                <p>2 students have become published authors — writing books on Islamic knowledge, poetry, and stories while still in school.</p>
+            </div>
+            <div class="creative-card">
+                <div class="c-icon">🎨</div>
+                <h4>Visual Artists</h4>
+                <p>Our students express themselves through painting, calligraphy, and digital art — winning recognition at various competitions.</p>
+            </div>
+            <div class="creative-card">
+                <div class="c-icon">🎤</div>
+                <h4>Creative Performers</h4>
+                <p>From speeches to poetry recitation, nasheed performances to storytelling — creative expression thrives at Sunrise.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AIM & PHILOSOPHY -->
+<section style="background: var(--light);">
+    <div class="container">
+        <h2 class="section-title">Our Aim & Philosophy</h2>
+        <div class="gold-underline"></div>
+        <ul class="aim-list">
+            <li>To provide world-class modern education rooted in strong moral values</li>
+            <li>To nurture every student's unique talents — academic, creative, and spiritual</li>
+            <li>To produce individuals who excel in Dunya and shine in the Akhirah</li>
+            <li>To build character, discipline, and leadership in every child</li>
+            <li>To create a learning environment where faith and knowledge grow together</li>
+            <li>To send forth students who make their families, community, and Ummah proud</li>
+        </ul>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Gallery</h2>
+        <div class="gold-underline"></div>
+        <div class="gallery-grid">
+            <div class="gallery-item">[Photo 1]</div>
+            <div class="gallery-item">[Photo 2]</div>
+            <div class="gallery-item">[Photo 3]</div>
+            <div class="gallery-item">[Photo 4]</div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--light);">
+    <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="gold-underline"></div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <p><strong>📍 Address:</strong> 123, Main Road, Mumbai - 400001</p>
+                <p><strong>📞 Phone:</strong> +91 98765 43210</p>
+                <p><strong>✉️ Email:</strong> info@sunrisepublicschool.edu</p>
+                <p><strong>🕌 Hifz Academy:</strong> Separate Building, Peaceful Environment</p>
+            </div>
+            <div class="contact-form">
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Your Email">
+                <textarea rows="4" placeholder="Your Message"></textarea>
+                <button type="submit">Send Message</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2025 Sunrise Public School, Mumbai. All Rights Reserved.</p>
+    <p class="credit">Made by Mohammed Murtaza Ahmed</p>
+</footer>
+
+</body>
+</html>
